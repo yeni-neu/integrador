@@ -33,6 +33,32 @@ app.get("/localidades", (req, res) => {
 
 });
 
+app.get("/localidades/buscar", (req, res) => {
+
+    const nombre = req.query.nombre;
+
+    const resultado = localidades.filter(
+        loc => loc.nombre.toLowerCase().includes(nombre.toLowerCase())
+    );
+
+    if (resultado.length === 0) {
+
+        return res.status(404).json({
+            status: 404,
+            message: "No se encontraron localidades",
+            data: null
+        });
+
+    }
+
+    res.status(200).json({
+        status: 200,
+        message: "Localidades encontradas",
+        data: resultado
+    });
+
+});
+
 app.get("/localidades/:id", (req, res) => {
 
     const id = req.params.id;
